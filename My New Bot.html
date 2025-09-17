@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIN - Earn Points</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1420 0%, #162534 100%);
+            color: white;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            color: #F4C97B;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(244, 201, 123, 0.8);
+            letter-spacing: 1.5px;
+        }
+
+        .logo-icon {
+            font-size: 120px;
+            background: linear-gradient(135deg, #F4C97B 0%, #e5b75e 30%, #d9a64e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(244, 201, 123, 1));
+            animation: pulse 2.5s infinite ease-in-out;
+            margin-top: 5px;
+            transform-origin: center;
+            position: relative;
+            z-index: 1;
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 201, 123, 0.4) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.06) rotate(2deg); }
+            50% { transform: scale(1.12) rotate(-2deg); }
+            75% { transform: scale(1.06) rotate(1deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .close-btn {
+            font-size: 24px;
+            cursor: pointer;
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: #94a3b8;
+            z-index: 10;
+        }
+
+        /* Registration Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(10, 20, 32, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .register-modal {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-logo {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #F4C97B;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #F4C97B;
+        }
+
+        .modal-subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            background-color: #0f172a;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #F4C97B;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #F4C97B 0%, #e5b75e 100%);
+            color: #000;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Home Tab Styles */
+        .balance-container {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .balance-amount {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #F4C97B;
+        }
+
+        .balance-label {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .withdraw-btn {
+            background: linear-gradient(135deg, #F4C97B 0%, #e5b75e 100%);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .withdraw-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #F4C97B;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .claim-btn {
+            background: linear-gradient(135deg, #F4C97B 0%, #e5b75e 100%);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .claim-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Friends Tab Styles */
+        .friends-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .friends-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .friends-subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        .invite-card {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .invite-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .invite-icon {
+            font-size: 24px;
+            color: #F4C97B;
+            margin-right: 12px;
+        }
+
+        .invite-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #F4C97B;
+        }
+
+        .invite-text p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #334155;
+            margin: 20px 0;
+        }
+
+        .invite-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .invite-friend-btn {
+            flex: 1;
+            background: linear-gradient(135deg, #F4C97B 0%, #e5b75e 100%);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .copy-btn {
+            flex: 1;
+            background-color: #334155;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #F4C97B;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 16px;
+            margin-top: 40px;
+        }
+
+        /* Earn Tab Styles */
+        .earn-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 20px;
+        }
+
+        .earn-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #F4C97B;
+        }
+
+        .earn-subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        .earn-options {
+            display: grid;
+            gap: 20px;
+        }
+
+        .earn-option {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .option-icon {
+            font-size: 24px;
+            color: #F4C97B;
+            margin-right: 12px;
+        }
+
+        .option-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .option-desc {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .task-list {
+            list-style-type: none;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-name {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .task-reward {
+            font-size: 14px;
+            color: #F4C97B;
+        }
+
+        .task-btn {
+            background-color: #334155;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .ad-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            background-color: #334155;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Leaders Tab Styles */
+        .leaders-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 20px;
+        }
+
+        .leaders-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #F4C97B;
+        }
+
+        .leaders-subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        .user-ranking-section {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .user-ranking-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #F4C97B;
+        }
+
+        .user-ranking-info {
+            font-size: 16px;
+            color: #94a3b8;
+        }
+
+        .user-ranking-name {
+            color: #F4C97B;
+            font-weight: bold;
+        }
+
+        .user-ranking-rank {
+            color: #F4C97B;
+            font-weight: bold;
+        }
+
+        .leaderboard {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .leaderboard-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #F4C97B;
+        }
+
+        .leaderboard-list {
+            list-style-type: none;
+        }
+
+        .leader-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .leader-item:last-child {
+            border-bottom: none;
+        }
+
+        .leader-rank {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .leader-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #F4C97B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .leader-info {
+            flex: 1;
+        }
+
+        .leader-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .leader-earnings {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .leader-score {
+            font-size: 16px;
+            font-weight: bold;
+            color: #F4C97B;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #0f172a;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #334155;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #F4C97B;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* New style for tab headers without logo */
+        .tab-header {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 16px 0;
+            margin-bottom: 10px;
+        }
+
+        /* New styles for registration form */
+        .register-container {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .register-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #F4C97B;
+            text-align: center;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #F4C97B 0%, #e5b75e 100%);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 16px;
+            color: #94a3b8;
+        }
+
+        .user-name {
+            color: #F4C97B;
+            font-weight: bold;
+        }
+
+        .user-rank {
+            color: #F4C97B;
+            font-weight: bold;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1e293b;
+            color: #F4C97B;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+        
+        /* Additional styles for enhanced registration */
+        .registration-required {
+            filter: blur(5px);
+            pointer-events: none;
+        }
+        
+        .registration-highlight {
+            animation: pulse-gold 2s infinite;
+            text-shadow: 0 0 15px rgba(244, 201, 123, 0.8);
+        }
+        
+        @keyframes pulse-gold {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .registration-benefits {
+            background: rgba(244, 201, 123, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #F4C97B;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            color: #94a3b8;
+        }
+        
+        .benefit-item i {
+            color: #F4C97B;
+            margin-right: 10px;
+        }
+
+        /* Withdrawal Modal Styles */
+        .withdraw-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(10, 20, 32, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            display: none;
+        }
+        
+        .withdraw-content {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .withdraw-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+        
+        .withdraw-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #F4C97B;
+        }
+        
+        .withdraw-subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+        
+        .withdraw-input {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            background-color: #0f172a;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .withdraw-input:focus {
+            outline: none;
+            border-color: #F4C97B;
+        }
+        
+        .network-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .network-option {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            background-color: #0f172a;
+            border: 2px solid #334155;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .network-option.active {
+            border-color: #F4C97B;
+            background-color: rgba(244, 201, 123, 0.1);
+        }
+        
+        .withdraw-info {
+            background-color: #0f172a;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .info-label {
+            color: #94a3b8;
+        }
+        
+        .info-value {
+            color: white;
+            font-weight: bold;
+        }
+        
+        .withdraw-confirm-btn {
+            background: linear-gradient(135deg, #F4C97B 0%, #e5b75e 100%);
+            color: #000;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .withdraw-confirm-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .withdraw-confirm-btn:disabled {
+            background: #334155;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #4ade80;
+            margin-bottom: 20px;
+        }
+        
+        .transaction-history {
+            margin-top: 20px;
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .transaction-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #F4C97B;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-amount {
+            font-size: 16px;
+            font-weight: bold;
+            color: #F4C97B;
+        }
+        
+        .transaction-date {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        
+        .transaction-status {
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        
+        .status-completed {
+            background-color: rgba(74, 222, 128, 0.2);
+            color: #4ade80;
+        }
+        
+        .status-pending {
+            background-color: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body>
+    <!-- Registration Modal -->
+    <div id="register-modal" class="modal-overlay" style="display: flex;">
+        <div class="register-modal">
+            <div class="modal-logo"><i class="fas fa-dog"></i></div>
+            <h2 class="modal-title">Register to Start Earning</h2>
+            <p class="modal-subtitle">Create your account to earn 7,500 bonus Points!</p>
+            
+            <div class="registration-benefits">
+                <h3 style="color: #F4C97B; margin-bottom: 10px;">Registration Benefits:</h3>
+                <div class="benefit-item">
+                    <i class="fas fa-gift"></i> 7,500 Bonus Points
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-coins"></i> Daily Rewards
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-trophy"></i> Join Leaderboard
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-user-friends"></i> Refer Friends
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-wallet"></i> Withdraw Earnings
+                </div>
+            </div>
+            
+            <input type="text" id="modal-username-input" class="modal-input" placeholder="Choose your username">
+            <button class="modal-btn" onclick="registerUser()">
+                <i class="fas fa-user-plus"></i> Register & Get 7,500 Points
+            </button>
+            
+            <p style="margin-top: 15px; font-size: 12px; color: #94a3b8;">
+                By registering, you agree to our Terms of Service
+            </p>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div id="withdraw-modal" class="withdraw-modal">
+        <div class="withdraw-content">
+            <span class="withdraw-close" onclick="closeWithdrawModal()">&times;</span>
+            
+            <div id="withdraw-form">
+                <div class="withdraw-title">Withdraw Points</div>
+                <div class="withdraw-subtitle">Convert your Points to cryptocurrency</div>
+                
+                <div class="withdraw-info">
+                    <div class="info-row">
+                        <span class="info-label">Available Balance:</span>
+                        <span class="info-value" id="withdraw-balance">7,500 Points</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Minimum Withdrawal:</span>
+                        <span class="info-value">5,000 Points</span>
+                    </div>
+                </div>
+                
+                <input type="number" id="withdraw-amount" class="withdraw-input" placeholder="Enter amount to withdraw" min="5000" max="7500">
+                
+                <select id="network-select" class="withdraw-input">
+                    <option value="">Select Network</option>
+                    <option value="ethereum">Ethereum (ERC20)</option>
+                    <option value="bsc">Binance Smart Chain (BEP20)</option>
+                    <option value="polygon">Polygon (MATIC)</option>
+                    <option value="solana">Solana</option>
+                </select>
+                
+                <input type="text" id="wallet-address" class="withdraw-input" placeholder="Enter your wallet address">
+                
+                <div class="withdraw-info">
+                    <div class="info-row">
+                        <span class="info-label">Conversion Rate:</span>
+                        <span class="info-value">1,000 Points = 1 USD</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">You will receive:</span>
+                        <span class="info-value" id="receive-amount">0 USD</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Network Fee:</span>
+                        <span class="info-value">0.5%</span>
+                    </div>
+                </div>
+                
+                <button id="confirm-withdraw" class="withdraw-confirm-btn" onclick="confirmWithdrawal()" disabled>Confirm Withdrawal</button>
+            </div>
+            
+            <div id="withdraw-success" style="display: none;">
+                <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="withdraw-title">Withdrawal Successful!</div>
+                <div class="withdraw-subtitle">Your Points are being converted and transferred</div>
+                
+                <div class="withdraw-info">
+                    <div class="info-row">
+                        <span class="info-label">Transaction ID:</span>
+                        <span class="info-value" id="transaction-id">0x8a3b...c7d2</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Amount:</span>
+                        <span class="info-value" id="success-amount">7,500 Points</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Estimated Arrival:</span>
+                        <span class="info-value">24-48 hours</span>
+                    </div>
+                </div>
+                
+                <button class="withdraw-confirm-btn" onclick="closeWithdrawModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="main-container">
+        <!-- Home Tab -->
+        <div id="home-tab" class="tab-content active">
+            <div class="header">
+                <div class="logo-container">
+                    <div class="logo-icon"><i class="fas fa-dog"></i></div>
+                    <div class="logo registration-highlight">WIN</div>
+                </div>
+            </div>
+
+            <!-- User Info Section (shown after registration) -->
+            <div id="user-info-section" class="user-info" style="display: none;">
+                Welcome, <span id="display-username" class="user-name"></span>!<br>
+                Your rank: <span id="display-rank" class="user-rank"></span>
+            </div>
+
+            <div class="balance-container">
+                <div class="balance-amount">7 500</div>
+                <div class="balance-label">$Points</div>
+                <button class="withdraw-btn" onclick="openWithdrawModal()">Withdraw to wallet</button>
+            </div>
+            
+            <!-- Registration Prompt (shown before registration) -->
+            <div id="registration-prompt" class="section" style="text-align: center;">
+                <h3 class="section-title"><i class="fas fa-exclamation-circle"></i> Registration Required</h3>
+                <p class="section-subtitle">Register now to start earning and withdraw your Points</p>
+                <button class="claim-btn" onclick="showRegistrationModal()">
+                    <i class="fas fa-user-plus"></i> Register Now
+                </button>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="transaction-history" id="transaction-history" style="display: none;">
+                <div class="transaction-title">Recent Transactions</div>
+                <div id="transactions-list">
+                    <!-- Transactions will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Friends Tab -->
+        <div id="friends-tab" class="tab-content">
+            <div class="tab-header">
+            </div>
+
+            <div class="friends-header">
+                <h1 class="friends-title">Invite friends</h1>
+                <p class="friends-subtitle">& get more $Points</p>
+            </div>
+
+            <div class="invite-card">
+                <div class="invite-header">
+                    <div class="invite-icon">★</div>
+                    <div class="invite-text">
+                        <h3>Invite a friend</h3>
+                        <p>get 20% of your friend's earnings</p>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="invite-buttons">
+                    <button class="invite-friend-btn">Invite friend</button>
+                    <button class="copy-btn">
+                        <i class="far fa-copy"></i>
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">friends</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">$Points</div>
+                </div>
+            </div>
+
+            <div class="empty-state">
+                <p>Here is no friends yet</p>
+            </div>
+        </div>
+
+        <!-- Earn Tab -->
+        <div id="earn-tab" class="tab-content">
+            <div class="tab-header">
+            </div>
+
+            <div class="earn-header">
+                <h1 class="earn-title">Earn $Points</h1>
+                <p class="earn-subtitle">Complete tasks to earn more Points</p>
+            </div>
+
+            <div class="earn-options">
+                <div class="earn-option">
+                    <div class="option-header">
+                        <div class="option-icon"><i class="fas fa-tv"></i></div>
+                        <div class="option-title">Watch Ads & Earn</div>
+                    </div>
+                    <div class="option-desc">Watch video ads to earn $Points tokens</div>
+                    <div class="task-reward">+30 $Points per ad</div>
+                    <div class="ad-progress">
+                        <div class="progress-text">Ads Watched: 0/20</div>
+                        <button class="task-btn">Watch</button>
+                    </div>
+                </div>
+
+                <div class="earn-option">
+                    <div class="option-header">
+                        <div class="option-icon"><i class="fas fa-tasks"></i></div>
+                        <div class="option-title">Complete Tasks</div>
+                    </div>
+                    <div class="option-desc">Complete various tasks to earn rewards</div>
+                    <ul class="task-list">
+                        
+                        <li class="task-item">
+                            <div class="task-info">
+                                <div class="task-name">Join Telegram Channel</div>
+                                <div class="task-reward">+20 $Points</div>
+                            </div>
+                            <button class="task-btn">Start</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="earn-option">
+                    <div class="option-header">
+                        <div class="option-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="option-title">Daily Check-In</div>
+                    </div>
+                    <div class="option-desc">Claim your daily reward</div>
+                    <button class="claim-btn">Claim Daily Reward</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaders Tab -->
+        <div id="leaders-tab" class="tab-content">
+            <div class="tab-header">
+            </div>
+
+            <div class="leaders-header">
+                <h1 class="leaders-title">Leaderboard</h1>
+                <p class="leaders-subtitle">Top $Points earners</p>
+            </div>
+
+            <!-- User Ranking Section -->
+            <div class="user-ranking-section">
+                <div class="user-ranking-title">Your Ranking</div>
+                <div id="leaders-user-info" class="user-ranking-info">
+                    Please register to see your rank.
+                </div>
+            </div>
+
+            <div class="leaderboard">
+                <div class="leaderboard-header">
+                    <div class="leaderboard-title">Top Earners</div>
+                    <div class="leader-score">$Points</div>
+                </div>
+                <ul class="leaderboard-list" id="leader-list">
+                    <!-- Leaderboard items will be dynamically added here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="display: none;" id="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home-tab')">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <div>Home</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('earn-tab')">
+            <div class="nav-icon"><i class="fas fa-coins"></i></div>
+            <div>Earn</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('friends-tab')">
+            <div class="nav-icon"><i class="fas fa-user-friends"></i></div>
+            <div>Friends</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('leaders-tab')">
+            <div class="nav-icon"><i class="fas fa-trophy"></i></div>
+            <div>Leaders</div>
+        </div>
+    </div>
+
+    <script>
+        // Store users in localStorage
+        let users = JSON.parse(localStorage.getItem('Points_users')) || [
+            { name: "John Doe", earnings: 15000, activity: "Daily Check-In: 7 days", initials: "JD" },
+            { name: "Alice Smith", earnings: 12500, activity: "Watched Ads: 12", initials: "AS" },
+            { name: "Robert Johnson", earnings: 9800, activity: "Referrals: 3 friends", initials: "RJ" }
+        ];
+
+        // Current user
+        let currentUser = JSON.parse(localStorage.getItem('Points_current_user')) || null;
+
+        // Transactions
+        let transactions = JSON.parse(localStorage.getItem('Points_transactions')) || [];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load users from localStorage and render leaderboard
+            renderLeaderboard();
+            
+            // Check if user is registered
+            if (currentUser) {
+                hideRegistrationModal();
+                showUserInfo();
+                showBottomNav();
+                updateLeadersTabUserInfo();
+                document.getElementById('registration-prompt').style.display = 'none';
+                renderTransactionHistory();
+            } else {
+                document.getElementById('registration-prompt').style.display = 'block';
+                document.getElementById('main-container').classList.add('registration-required');
+            }
+
+            // Add event listeners for withdrawal form
+            document.getElementById('withdraw-amount').addEventListener('input', function() {
+                updateReceiveAmount();
+            });
+            
+            document.getElementById('network-select').addEventListener('change', function() {
+                validateWithdrawForm();
+            });
+            
+            document.getElementById('wallet-address').addEventListener('input', function() {
+                validateWithdrawForm();
+            });
+        });
+
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Find the nav item that corresponds to this tab and activate it
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.getAttribute('onclick').includes(tabId)) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Update leaders tab user info when switching to leaders tab
+            if (tabId === 'leaders-tab') {
+                updateLeadersTabUserInfo();
+            }
+        }
+
+        // Function to show registration modal
+        function showRegistrationModal() {
+            document.getElementById('register-modal').style.display = 'flex';
+            document.getElementById('main-container').classList.add('registration-required');
+        }
+
+        // Function to hide registration modal
+        function hideRegistrationModal() {
+            document.getElementById('register-modal').style.display = 'none';
+            document.getElementById('main-container').classList.remove('registration-required');
+        }
+
+        // Function to show bottom navigation
+        function showBottomNav() {
+            document.getElementById('bottom-nav').style.display = 'flex';
+        }
+
+        // Function to register a new user
+        function registerUser() {
+            const usernameInput = document.getElementById('modal-username-input');
+            const username = usernameInput.value.trim();
+            
+            if (username === '') {
+                showToast('Please enter a username');
+                return;
+            }
+            
+            if (username.length < 3) {
+                showToast('Username must be at least 3 characters long');
+                return;
+            }
+            
+            // Check if username already exists
+            if (users.some(user => user.name.toLowerCase() === username.toLowerCase())) {
+                showToast('Username already exists');
+                return;
+            }
+            
+            // Create new user with initial earnings
+            const initials = username.split(' ').map(n => n[0]).join('').toUpperCase();
+            const newUser = {
+                name: username,
+                earnings: 7500, // Starting balance
+                activity: "New user",
+                initials: initials
+            };
+            
+            // Add to users array
+            users.push(newUser);
+            
+            // Set as current user
+            currentUser = newUser;
+            
+            // Save to localStorage
+            localStorage.setItem('Points_users', JSON.stringify(users));
+            localStorage.setItem('Points_current_user', JSON.stringify(currentUser));
+            
+            // Update UI
+            hideRegistrationModal();
+            showUserInfo();
+            showBottomNav();
+            updateLeadersTabUserInfo();
+            document.getElementById('registration-prompt').style.display = 'none';
+            
+            // Update leaderboard
+            renderLeaderboard();
+            
+            // Show success message
+            showToast('Registration successful! 7,500 Points added to your account!');
+        }
+
+        // Function to show user info
+        function showUserInfo() {
+            document.getElementById('user-info-section').style.display = 'block';
+            
+            // Find current user's rank
+            const sortedUsers = [...users].sort((a, b) => b.earnings - a.earnings);
+            const userRank = sortedUsers.findIndex(user => user.name === currentUser.name) + 1;
+            
+            document.getElementById('display-username').textContent = currentUser.name;
+            document.getElementById('display-rank').textContent = `#${userRank}`;
+        }
+        
+        // Function to update user info in Leaders tab
+        function updateLeadersTabUserInfo() {
+            const leadersUserInfo = document.getElementById('leaders-user-info');
+            
+            if (currentUser) {
+                // Find current user's rank
+                const sortedUsers = [...users].sort((a, b) => b.earnings - a.earnings);
+                const userRank = sortedUsers.findIndex(user => user.name === currentUser.name) + 1;
+                
+                leadersUserInfo.innerHTML = `
+                    Welcome, <span class="user-ranking-name">${currentUser.name}</span>!<br>
+                    Your rank: <span class="user-ranking-rank">#${userRank}</span><br>
+                    Your Points: <span class="user-ranking-rank">${currentUser.earnings.toLocaleString()}</span>
+                `;
+            } else {
+                leadersUserInfo.innerHTML = 'Please register to see your rank.';
+            }
+        }
+
+        // Function to render the leaderboard
+        function renderLeaderboard() {
+            const leaderList = document.getElementById('leader-list');
+            leaderList.innerHTML = '';
+            
+            // Sort users by earnings (descending)
+            const sortedUsers = [...users].sort((a, b) => b.earnings - a.earnings);
+            
+            // Add users to leaderboard
+            sortedUsers.forEach((user, index) => {
+                const newItem = document.createElement('li');
+                newItem.className = 'leader-item';
+                
+                // Set rank color based on position
+                let rankStyle = '';
+                if (index === 0) {
+                    rankStyle = 'background-color: #F4C97B; color: #000;';
+                } else if (index === 1) {
+                    rankStyle = 'background-color: #94a3b8; color: #000;';
+                } else if (index === 2) {
+                    rankStyle = 'background-color: #a855f7; color: #000;';
+                }
+                
+                newItem.innerHTML = `
+                    <div class="leader-rank" style="${rankStyle}">${index + 1}</div>
+                    <div class="leader-avatar">${user.initials}</div>
+                    <div class="leader-info">
+                        <div class="leader-name">${user.name}</div>
+                        <div class="leader-earnings">${user.activity}</div>
+                    </div>
+                    <div class="leader-score">${user.earnings.toLocaleString()}</div>
+                `;
+                
+                leaderList.appendChild(newItem);
+            });
+        }
+
+        // Function to show toast notifications
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Function to open withdrawal modal
+        function openWithdrawModal() {
+            if (!currentUser) {
+                showToast('Please register to withdraw your Points');
+                return;
+            }
+            
+            if (currentUser.earnings < 5000) {
+                showToast('Minimum withdrawal is 5,000 Points');
+                return;
+            }
+            
+            document.getElementById('withdraw-modal').style.display = 'flex';
+            document.getElementById('withdraw-balance').textContent = currentUser.earnings.toLocaleString() + ' Points';
+            document.getElementById('withdraw-amount').max = currentUser.earnings;
+            document.getElementById('withdraw-amount').value = currentUser.earnings;
+            updateReceiveAmount();
+        }
+        
+        // Function to close withdrawal modal
+        function closeWithdrawModal() {
+            document.getElementById('withdraw-modal').style.display = 'none';
+            document.getElementById('withdraw-form').style.display = 'block';
+            document.getElementById('withdraw-success').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('withdraw-amount').value = '';
+            document.getElementById('network-select').value = '';
+            document.getElementById('wallet-address').value = '';
+            document.getElementById('confirm-withdraw').disabled = true;
+        }
+        
+        // Function to update the receive amount based on input
+        function updateReceiveAmount() {
+            const amount = document.getElementById('withdraw-amount').value;
+            if (amount && amount >= 5000) {
+                const usdAmount = (amount / 1000).toFixed(2);
+                const fee = usdAmount * 0.005; // 0.5% fee
+                const finalAmount = (usdAmount - fee).toFixed(2);
+                document.getElementById('receive-amount').textContent = finalAmount + ' USD';
+            } else {
+                document.getElementById('receive-amount').textContent = '0 USD';
+            }
+            validateWithdrawForm();
+        }
+        
+        // Function to validate the withdrawal form
+        function validateWithdrawForm() {
+            const amount = document.getElementById('withdraw-amount').value;
+            const network = document.getElementById('network-select').value;
+            const walletAddress = document.getElementById('wallet-address').value;
+            
+            const isValid = amount >= 5000 && 
+                          amount <= currentUser.earnings && 
+                          network && 
+                          walletAddress.length > 10;
+            
+            document.getElementById('confirm-withdraw').disabled = !isValid;
+        }
+        
+        // Function to confirm withdrawal
+        function confirmWithdrawal() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            const network = document.getElementById('network-select').value;
+            const walletAddress = document.getElementById('wallet-address').value;
+            
+            // Generate a fake transaction ID
+            const transactionId = '0x' + Math.random().toString(16).substring(2, 10) + '...' + 
+                                 Math.random().toString(16).substring(2, 10);
+            
+            // Update user balance
+            currentUser.earnings -= amount;
+            
+            // Update the user in the users array
+            const userIndex = users.findIndex(user => user.name === currentUser.name);
+            if (userIndex !== -1) {
+                users[userIndex].earnings = currentUser.earnings;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('Points_users', JSON.stringify(users));
+            localStorage.setItem('Points_current_user', JSON.stringify(currentUser));
+            
+            // Add transaction to history
+            const transaction = {
+                id: transactionId,
+                amount: amount,
+                network: network,
+                walletAddress: walletAddress,
+                date: new Date().toLocaleDateString(),
+                status: 'pending'
+            };
+            
+            transactions.unshift(transaction);
+            localStorage.setItem('Points_transactions', JSON.stringify(transactions));
+            
+            // Update UI
+            updateBalanceDisplay();
+            renderTransactionHistory();
+            
+            // Show success screen
+            document.getElementById('withdraw-form').style.display = 'none';
+            document.getElementById('withdraw-success').style.display = 'block';
+            document.getElementById('transaction-id').textContent = transactionId;
+            document.getElementById('success-amount').textContent = amount.toLocaleString() + ' Points';
+            
+            // Show success message
+            showToast('Withdrawal request submitted successfully!');
+        }
+        
+        // Function to update balance display
+        function updateBalanceDisplay() {
+            if (currentUser) {
+                document.querySelector('.balance-amount').textContent = currentUser.earnings.toLocaleString();
+            }
+        }
+        
+        // Function to render transaction history
+        function renderTransactionHistory() {
+            const transactionsList = document.getElementById('transactions-list');
+            transactionsList.innerHTML = '';
+            
+            if (transactions.length === 0) {
+                document.getElementById('transaction-history').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('transaction-history').style.display = 'block';
+            
+            transactions.forEach(transaction => {
+                const transactionItem = document.createElement('div');
+                transactionItem.className = 'transaction-item';
+                
+                transactionItem.innerHTML = `
+                    <div>
+                        <div class="transaction-amount">-${transaction.amount.toLocaleString()} Points</div>
+                        <div class="transaction-date">${transaction.date}</div>
+                    </div>
+                    <div class="transaction-status ${transaction.status === 'completed' ? 'status-completed' : 'status-pending'}">
+                        ${transaction.status}
+                    </div>
+                `;
+                
+                transactionsList.appendChild(transactionItem);
+            });
+        }
+    </script>
+</body>
+</html>
